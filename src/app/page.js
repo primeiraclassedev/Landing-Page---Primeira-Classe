@@ -4,6 +4,9 @@ import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 
+import Link from "next/link";
+import {teamMembers} from "@/data/team";
+
 export default function HomePage() {
   return (
     <>
@@ -217,212 +220,63 @@ export default function HomePage() {
             </Reveal>
 
             <div className="row g-4 mt-4">
-              {/* Kaleo Abreu */}
-              <div className="col-md-6 col-lg-3">
-                <Reveal>
-                  <article className="team-card">
-                    <div className="team-image-wrapper">
-                      <img
-                        src="/img/time/foto_kaleo_abreu.webp"
-                        alt="Foto de Kaleo Abreu"
-                        className="team-image"
-                        loading="lazy"
-                      />
-                      <div className="team-image-overlay"></div>
-                      <div className="team-social">
-                        <a
-                          href="https://www.instagram.com/kaleoa_breu/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Instagram de Kaleo Abreu"
-                        >
-                          <i className="bi bi-instagram"></i>
-                        </a>
-                        <a
-                          href="https://github.com/Kaleo-Abreu"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="GitHub de Kaleo Abreu"
-                        >
-                          <i className="bi bi-github"></i>
-                        </a>
-                        <a
-                          href="https://www.linkedin.com/in/kaleo-abreu/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="LinkedIn de Kaleo Abreu"
-                        >
-                          <i className="bi bi-linkedin"></i>
-                        </a>
-                      </div>
-                    </div>
-                    <div className="team-info" id="kaleo-cordeiro">
-                      <span className="team-role">Dev Back-End</span>
-                      <h3>Kaleo Abreu</h3>
-                      <p>
-                        Especialista em desenvolvimento back-end, estruturação de APIs, regras de
-                        negócio e construção de sistemas seguros e escaláveis.
-                      </p>
-                    </div>
-                  </article>
-                </Reveal>
-              </div>
+              
 
-              {/* Sara Juliana */}
-              <div className="col-md-6 col-lg-3">
-                <Reveal>
-                  <article className="team-card">
-                    <div className="team-image-wrapper">
-                      <img
-                        src="/img/time/foto_sara_juliana.webp"
-                        alt="Foto de Sara Juliana"
-                        className="team-image"
-                        loading="lazy"
-                      />
-                      <div className="team-image-overlay"></div>
-                      <div className="team-social">
-                        <a
-                          href="https://www.instagram.com/sarajulianalf/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Instagram de Sara Juliana"
-                        >
-                          <i className="bi bi-instagram"></i>
-                        </a>
-                        <a
-                          href="#"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="GitHub de Sara Juliana"
-                        >
-                          <i className="bi bi-github"></i>
-                        </a>
-                        <a
-                          href="#"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="LinkedIn de Sara Juliana"
-                        >
-                          <i className="bi bi-linkedin"></i>
-                        </a>
-                      </div>
-                    </div>
-                    <div className="team-info" id="sara-juliana">
-                      <span className="team-role">Analista &amp; QA</span>
-                      <h3>Sara Juliana</h3>
-                      <p>
-                        Atua em engenharia de software, levantamento de requisitos e elaboração de
-                        projetos, aplicando a metodologia Scrum e testes de qualidade.
-                      </p>
-                    </div>
-                  </article>
-                </Reveal>
-              </div>
 
-              {/* William Sousa */}
-              <div className="col-md-6 col-lg-3">
-                <Reveal>
-                  <article className="team-card">
-                    <div className="team-image-wrapper">
-                      <img
-                        src="/img/time/foto_william_sousa.webp"
-                        alt="Foto de William Sousa"
-                        className="team-image"
-                        loading="lazy"
-                      />
-                      <div className="team-image-overlay"></div>
-                      <div className="team-social">
-                        <a
-                          href="https://www.instagram.com/euwilliamsousa/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Instagram de William Sousa"
-                        >
-                          <i className="bi bi-instagram"></i>
-                        </a>
-                        <a
-                          href="https://github.com/willianjonhy05"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="GitHub de William Sousa"
-                        >
-                          <i className="bi bi-github"></i>
-                        </a>
-                        <a
-                          href="https://www.linkedin.com/in/johny-william-326854116/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="LinkedIn de William Sousa"
-                        >
-                          <i className="bi bi-linkedin"></i>
-                        </a>
-                      </div>
-                    </div>
-                    <div className="team-info" id="johny-william">
-                      <span className="team-role">Dev Full-Stack</span>
-                      <h3>William Sousa</h3>
-                      <p>
-                        Lidera o planejamento, a coordenação e a organização da equipe, atuando
-                        também na modelagem de classes, bancos de dados e desenvolvimento front-end
-                        e back-end.
-                      </p>
-                    </div>
-                  </article>
-                </Reveal>
-              </div>
+                {teamMembers.map((member) => (
+                  <div className="col-md-6 col-lg-3" key={member.slug}>
+                    <Reveal>
+                      <article className="team-card">
+                        <div className="team-image-wrapper">
+                          <Link href={`/equipe/${member.slug}`}>
+                            <img
+                              src={member.image}
+                              alt={`Foto de ${member.displayName}`}
+                              className="team-image"
+                              loading="lazy"
+                            />
+                            <div className="team-image-overlay"></div>
+                          </Link>
+                          <div className="team-social">
+                            {member.socials.instagram && (
+                              <a href={member.socials.instagram} target="_blank" rel="noopener noreferrer">
+                                <i className="bi bi-instagram"></i>
+                              </a>
+                            )}
+                            {member.socials.github && (
+                              <a href={member.socials.github} target="_blank" rel="noopener noreferrer">
+                                <i className="bi bi-github"></i>
+                              </a>
+                            )}
+                            {member.socials.linkedin && (
+                              <a href={member.socials.linkedin} target="_blank" rel="noopener noreferrer">
+                                <i className="bi bi-linkedin"></i>
+                              </a>
+                            )}
+                          </div>
+                        </div>
 
-              {/* Roberto Carlos */}
-              <div className="col-md-6 col-lg-3">
-                <Reveal>
-                  <article className="team-card">
-                    <div className="team-image-wrapper">
-                      <img
-                        src="/img/time/foto_roberto_carlos.webp"
-                        alt="Foto de Roberto Carlos"
-                        className="team-image"
-                        loading="lazy"
-                      />
-                      <div className="team-image-overlay"></div>
-                      <div className="team-social">
-                        <a
-                          href="https://www.instagram.com/rcarlos7__/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Instagram de Roberto Carlos"
-                        >
-                          <i className="bi bi-instagram"></i>
-                        </a>
-                        <a
-                          href="https://github.com/Crvg07"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="GitHub de Roberto Carlos"
-                        >
-                          <i className="bi bi-github"></i>
-                        </a>
-                        <a
-                          href="https://www.linkedin.com/in/roberto-carlos-14a9363b0"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="LinkedIn de Roberto Carlos"
-                        >
-                          <i className="bi bi-linkedin"></i>
-                        </a>
-                      </div>
-                    </div>
-                    <div className="team-info" id="roberto-carlos">
-                      <span className="team-role">Dev Front-End &amp; IA</span>
-                      <h3>Roberto Carlos</h3>
-                      <p>
-                        Desenvolve interfaces modernas, elegantes e responsivas, unindo excelência
-                        visual no front-end a recursos avançados de inteligência artificial.
-                      </p>
-                    </div>
-                  </article>
-                </Reveal>
+                        <div className="team-info" id={member.idHash}>
+                          <span className="team-role">{member.role}</span>
+                          <h3>
+                            <Link href={`/equipe/${member.slug}`} className="text-dark">
+                              {member.displayName}
+                            </Link>
+                          </h3>
+                          <p>{member.shortBio}</p>
+                          <Link
+                            href={`/equipe/${member.slug}`}
+                            className="service-link mt-3 d-inline-flex"
+                          >
+                            Ver perfil completo <i className="bi bi-arrow-up-right"></i>
+                          </Link>
+                        </div>
+                      </article>
+                    </Reveal>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
         </section>
 
         {/* CTA INTERMEDIÁRIO */}
