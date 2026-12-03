@@ -8,7 +8,9 @@ import { getActiveTeamMembers } from "@/lib/teamService";
 import Link from "next/link";
 import { teamMembers } from "@/data/team";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const activeTeamMembers = await getActiveTeamMembers();
+
   return (
     <>
       <Navbar />
@@ -221,7 +223,7 @@ export default function HomePage() {
             </Reveal>
 
             <div className="row g-4 mt-4">
-              {members.map((member) => (
+              {activeTeamMembers.map((member) => (
                 <div className="col-md-6 col-lg-3" key={member.id}>
                   <Reveal>
                     <article className="team-card">

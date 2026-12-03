@@ -1,4 +1,29 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { supabase } from "./supabase";
+
+const MEMBER_SELECT_QUERY = `
+  id,
+  slug,
+  nome_completo,
+  nome_artistico,
+  funcao,
+  frase_destaque,
+  biografia_resumida,
+  biografia_ampliada,
+  email,
+  linkedin_url,
+  github_url,
+  instagram_url,
+  avatar_url,
+  updated_at,
+  member_skills (
+    skills (
+      id,
+      nome,
+      tipo
+    )
+  )
+`;
 
 // Formata o retorno relacional do Supabase para um objeto limpo
 function formatMember(member) {
@@ -9,7 +34,20 @@ function formatMember(member) {
     .filter(Boolean);
 
   return {
-    ...member,
+    id: member.id,
+    slug: member.slug,
+    nome_completo: member.nome_completo,
+    nome_artistico: member.nome_artistico,
+    funcao: member.funcao,
+    frase_destaque: member.frase_destaque,
+    biografia_resumida: member.biografia_resumida,
+    biografia_ampliada: member.biografia_ampliada,
+    email: member.email,
+    linkedin_url: member.linkedin_url,
+    github_url: member.github_url,
+    instagram_url: member.instagram_url,
+    avatar_url: member.avatar_url,
+    updated_at: member.updated_at,
     habilidadesTecnicas: allSkills
       .filter((s) => s.tipo === "tecnica")
       .map((s) => s.nome),
@@ -21,18 +59,13 @@ function formatMember(member) {
 
 // 1. Busca todos os membros ativos ordenados (para a Home e Sitemap)
 export async function getActiveTeamMembers() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("team-members");
+
   const { data, error } = await supabase
     .from("team_members")
-    .select(`
-      *,
-      member_skills (
-        skills (
-          id,
-          nome,
-          tipo
-        )
-      )
-    `)
+    .select(MEMBER_SELECT_QUERY)
     .eq("ativo", true)
     .order("ordem_exibicao", { ascending: true });
 
@@ -41,28 +74,26 @@ export async function getActiveTeamMembers() {
     return [];
   }
 
-  return data.map(formatMember);
+  return (data || []).map(formatMember);
 }
 
 // 2. Busca um único membro pelo slug (para a página de perfil individual)
 export async function getMemberBySlug(slug) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(`team-member-${slug}`);
+
+  if (!slug) return null;
+
   const { data, error } = await supabase
     .from("team_members")
-    .select(`
-      *,
-      member_skills (
-        skills (
-          id,
-          nome,
-          tipo
-        )
-      )
-    `)
+    .select(MEMBER_SELECT_QUERY)
     .eq("slug", slug)
     .eq("ativo", true)
-    .single();
+    .maybeSingle();
 
-  if (error || !data) {
+  if (error) {
+    console.error(`Erro ao buscar membro (${slug}):`, error.message);
     return null;
   }
 
