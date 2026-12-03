@@ -1,11 +1,12 @@
-import { teamMembers } from "@/data/team";
+import { getActiveTeamMembers } from "@/lib/teamService";
 
-export default function sitemap() {
+export default async function sitemap() {
   const baseUrl = "https://primeiraclasse.dev.br";
+  const members = await getActiveTeamMembers();
 
-  const memberUrls = teamMembers.map((member) => ({
+  const memberUrls = members.map((member) => ({
     url: `${baseUrl}/equipe/${member.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(member.updated_at || Date.now()),
     changeFrequency: "monthly",
     priority: 0.8,
   }));

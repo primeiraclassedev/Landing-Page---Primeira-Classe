@@ -3,9 +3,10 @@ import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
+import { getActiveTeamMembers } from "@/lib/teamService";
 
 import Link from "next/link";
-import {teamMembers} from "@/data/team";
+import { teamMembers } from "@/data/team";
 
 export default function HomePage() {
   return (
@@ -203,8 +204,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-        {/* EQUIPE */}
+        
+        {/* EQUIPE (Alimentada pelo Supabase) */}
         <section className="team-section section-padding" id="equipe">
           <div className="container">
             <Reveal className="section-header text-center">
@@ -220,65 +221,78 @@ export default function HomePage() {
             </Reveal>
 
             <div className="row g-4 mt-4">
-              
+              {members.map((member) => (
+                <div className="col-md-6 col-lg-3" key={member.id}>
+                  <Reveal>
+                    <article className="team-card">
+                      <div className="team-image-wrapper">
+                        <Link href={`/equipe/${member.slug}`}>
+                          <img
+                            src={member.avatar_url || "/img/placeholder-user.webp"}
+                            alt={`Foto de ${member.nome_artistico}`}
+                            className="team-image"
+                            loading="lazy"
+                          />
+                          <div className="team-image-overlay"></div>
+                        </Link>
 
-
-                {teamMembers.map((member) => (
-                  <div className="col-md-6 col-lg-3" key={member.slug}>
-                    <Reveal>
-                      <article className="team-card">
-                        <div className="team-image-wrapper">
-                          <Link href={`/equipe/${member.slug}`}>
-                            <img
-                              src={member.image}
-                              alt={`Foto de ${member.displayName}`}
-                              className="team-image"
-                              loading="lazy"
-                            />
-                            <div className="team-image-overlay"></div>
-                          </Link>
-                          <div className="team-social">
-                            {member.socials.instagram && (
-                              <a href={member.socials.instagram} target="_blank" rel="noopener noreferrer">
-                                <i className="bi bi-instagram"></i>
-                              </a>
-                            )}
-                            {member.socials.github && (
-                              <a href={member.socials.github} target="_blank" rel="noopener noreferrer">
-                                <i className="bi bi-github"></i>
-                              </a>
-                            )}
-                            {member.socials.linkedin && (
-                              <a href={member.socials.linkedin} target="_blank" rel="noopener noreferrer">
-                                <i className="bi bi-linkedin"></i>
-                              </a>
-                            )}
-                          </div>
+                        <div className="team-social">
+                          {member.instagram_url && (
+                            <a
+                              href={member.instagram_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Instagram de ${member.nome_artistico}`}
+                            >
+                              <i className="bi bi-instagram"></i>
+                            </a>
+                          )}
+                          {member.github_url && (
+                            <a
+                              href={member.github_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`GitHub de ${member.nome_artistico}`}
+                            >
+                              <i className="bi bi-github"></i>
+                            </a>
+                          )}
+                          {member.linkedin_url && (
+                            <a
+                              href={member.linkedin_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`LinkedIn de ${member.nome_artistico}`}
+                            >
+                              <i className="bi bi-linkedin"></i>
+                            </a>
+                          )}
                         </div>
+                      </div>
 
-                        <div className="team-info" id={member.idHash}>
-                          <span className="team-role">{member.role}</span>
-                          <h3>
-                            <Link href={`/equipe/${member.slug}`} className="text-dark">
-                              {member.displayName}
-                            </Link>
-                          </h3>
-                          <p>{member.shortBio}</p>
-                          <Link
-                            href={`/equipe/${member.slug}`}
-                            className="service-link mt-3 d-inline-flex"
-                          >
-                            Ver perfil completo <i className="bi bi-arrow-up-right"></i>
+                      <div className="team-info" id={member.slug}>
+                        <span className="team-role">{member.funcao}</span>
+                        <h3>
+                          <Link href={`/equipe/${member.slug}`} className="text-dark">
+                            {member.nome_artistico}
                           </Link>
-                        </div>
-                      </article>
-                    </Reveal>
-                  </div>
-                ))}
-              </div>
+                        </h3>
+                        <p>{member.biografia_resumida}</p>
+
+                        <Link
+                          href={`/equipe/${member.slug}`}
+                          className="service-link mt-3 d-inline-flex"
+                        >
+                          Ver perfil completo <i className="bi bi-arrow-up-right"></i>
+                        </Link>
+                      </div>
+                    </article>
+                  </Reveal>
+                </div>
+              ))}
             </div>
+          </div>
         </section>
-
         {/* CTA INTERMEDIÁRIO */}
         <section className="cta-section">
           <div className="container">

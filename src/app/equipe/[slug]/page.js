@@ -1,37 +1,42 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { teamMembers } from "@/data/team";
+import { getActiveTeamMembers, getMemberBySlug } from "@/lib/teamService";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-// Gera todas as rotas de perfil estaticamente no build
+export const revalidate = 60;
+
 export async function generateStaticParams() {
-  return teamMembers.map((member) => ({
+  const members = await getActiveTeamMembers();
+  return members.map((member) => ({
     slug: member.slug,
   }));
 }
 
-// SEO Dinâmico e Personalizado por Membro
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const member = teamMembers.find((m) => m.slug === slug);
+  const member = await getMemberBySlug(slug);
 
   if (!member) {
     return { title: "Membro não encontrado | Primeira Classe" };
   }
 
   const pageUrl = `https://primeiraclasse.dev.br/equipe/${member.slug}`;
-  const title = `${member.displayName} (${member.role}) | Equipe Primeira Classe`;
+  const title = `${member.nome_artistico} (${member.funcao}) | Equipe Primeira Classe`;
+  const imageUrl = member.avatar_url?.startsWith("http")
+    ? member.avatar_url
+    : `https://primeiraclasse.dev.br${member.avatar_url}`;
 
   return {
     title,
-    description: `${member.name} — ${member.jobTitle} na Primeira Classe Desenvolvimento de Sistemas. ${member.shortBio}`,
+    description: `${member.nome_completo} — ${member.funcao} na Primeira Classe Desenvolvimento de Sistemas. ${member.biografia_resumida}`,
     keywords: [
-      member.name,
-      member.displayName,
-      member.role,
-      ...member.skills,
+      member.nome_completo,
+      member.nome_artistico,
+      member.funcao,
+      ...member.habilidadesTecnicas,
+      ...member.habilidadesPessoais,
       "Primeira Classe",
       "Teresina",
     ],
@@ -41,57 +46,60 @@ export async function generateMetadata({ params }) {
     openGraph: {
       type: "profile",
       title,
-      description: member.shortBio,
+      description: member.biografia_resumida,
       url: pageUrl,
       siteName: "Primeira Classe",
       locale: "pt_BR",
       images: [
         {
-          url: `https://primeiraclasse.dev.br${member.image}`,
+          url: imageUrl,
           width: 800,
           height: 800,
-          alt: `Foto de ${member.displayName}`,
+          alt: `Foto de ${member.nome_artistico}`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: member.shortBio,
-      images: [`https://primeiraclasse.dev.br${member.image}`],
+      description: member.biografia_resumida,
+      images: [imageUrl],
     },
   };
 }
 
-// Componente interno isolado no Suspense para resolver a Promise `params`
 async function MemberProfileContent({ paramsPromise }) {
   const { slug } = await paramsPromise;
-  const member = teamMembers.find((m) => m.slug === slug);
+  const member = await getMemberBySlug(slug);
 
   if (!member) {
     notFound();
   }
 
-  const sameAsLinks = Object.values(member.socials).filter(Boolean);
+  const sameAsLinks = [
+    member.instagram_url,
+    member.github_url,
+    member.linkedin_url,
+  ].filter(Boolean);
 
-  // Schema.org ProfilePage + Person (vinculado à Organização via @id)
+  const imageUrl = member.avatar_url?.startsWith("http")
+    ? member.avatar_url
+    : `https://primeiraclasse.dev.br${member.avatar_url}`;
+
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     mainEntity: {
       "@type": "Person",
-      "@id": `https://primeiraclasse.dev.br/#${member.idHash}`,
-      name: member.name,
-      alternateName: member.displayName,
-      jobTitle: member.jobTitle,
-      description: member.fullBio,
-      image: `https://primeiraclasse.dev.br${member.image}`,
+      "@id": `https://primeiraclasse.dev.br/#${member.slug}`,
+      name: member.nome_completo,
+      alternateName: member.nome_artistico,
+      jobTitle: member.funcao,
+      description: member.biografia_ampliada,
+      email: member.email || undefined,
+      image: imageUrl,
       url: `https://primeiraclasse.dev.br/equipe/${member.slug}`,
-      knowsAbout: member.skills,
-      alumniOf: member.education.map((inst) => ({
-        "@type": "CollegeOrUniversity",
-        name: inst,
-      })),
+      knowsAbout: [...member.habilidadesTecnicas, ...member.habilidadesPessoais],
       worksFor: {
         "@id": "https://primeiraclasse.dev.br/#organization",
       },
@@ -115,78 +123,116 @@ async function MemberProfileContent({ paramsPromise }) {
             <Link href="/#equipe">Equipe</Link>
           </li>
           <li className="breadcrumb-item active" aria-current="page">
-            {member.displayName}
+            {member.nome_artistico}
           </li>
         </ol>
       </nav>
 
-      <div className="row g-5 align-items-center bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+      <div className="row g-5 align-items-start bg-white p-4 p-md-5 rounded-4 shadow-sm border">
+        {/* Coluna Esquerda: Foto e Redes */}
         <div className="col-lg-4 text-center">
           <img
-            src={member.image}
-            alt={`Foto de ${member.displayName}`}
+            src={member.avatar_url || "/img/placeholder-user.webp"}
+            alt={`Foto de ${member.nome_artistico}`}
             className="img-fluid rounded-4 shadow"
             style={{ maxHeight: "380px", objectFit: "cover", width: "100%" }}
           />
 
-          <div className="d-flex justify-content-center gap-2 mt-4">
-            {member.socials.instagram && (
+          <div className="d-flex flex-wrap justify-content-center gap-2 mt-4">
+            {member.instagram_url && (
               <a
-                href={member.socials.instagram}
+                href={member.instagram_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline-dark btn-sm"
-                aria-label="Instagram"
               >
                 <i className="bi bi-instagram me-1"></i> Instagram
               </a>
             )}
-            {member.socials.github && (
+            {member.github_url && (
               <a
-                href={member.socials.github}
+                href={member.github_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline-dark btn-sm"
-                aria-label="GitHub"
               >
                 <i className="bi bi-github me-1"></i> GitHub
               </a>
             )}
-            {member.socials.linkedin && (
+            {member.linkedin_url && (
               <a
-                href={member.socials.linkedin}
+                href={member.linkedin_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline-dark btn-sm"
-                aria-label="LinkedIn"
               >
                 <i className="bi bi-linkedin me-1"></i> LinkedIn
+              </a>
+            )}
+            {member.email && (
+              <a href={`mailto:${member.email}`} className="btn btn-outline-dark btn-sm">
+                <i className="bi bi-envelope me-1"></i> E-mail
               </a>
             )}
           </div>
         </div>
 
+        {/* Coluna Direita: Dados Profissionais e Competências */}
         <div className="col-lg-8">
-          <span className="section-tag">{member.role}</span>
-          <h1 className="fw-bold mb-2">{member.name}</h1>
-          <p className="text-muted fw-medium mb-4">{member.jobTitle}</p>
+          <span className="section-tag">{member.funcao}</span>
+          <h1 className="fw-bold mb-1">{member.nome_completo}</h1>
 
-          <p className="lead fs-6 text-secondary mb-4">{member.fullBio}</p>
+          {member.frase_destaque && (
+            <p className="fw-semibold mb-4" style={{ color: "#009E96" }}>
+              &ldquo;{member.frase_destaque}&rdquo;
+            </p>
+          )}
 
-          <h2 className="h6 fw-bold text-uppercase text-muted mb-3">
-            Especialidades &amp; Tecnologias
-          </h2>
-          <div className="d-flex flex-wrap gap-2 mb-4">
-            {member.skills.map((skill) => (
-              <span
-                key={skill}
-                className="badge rounded-pill px-3 py-2"
-                style={{ backgroundColor: "rgba(0, 158, 150, 0.12)", color: "#005C72" }}
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
+          <p className="lead fs-6 text-secondary mb-4" style={{ whiteSpace: "pre-line" }}>
+            {member.biografia_ampliada}
+          </p>
+
+          {/* Habilidades Técnicas (Hard Skills) */}
+          {member.habilidadesTecnicas.length > 0 && (
+            <div className="mb-4">
+              <h2 className="h6 fw-bold text-uppercase text-muted mb-3">
+                <i className="bi bi-code-slash me-2"></i>
+                Habilidades Técnicas
+              </h2>
+              <div className="d-flex flex-wrap gap-2">
+                {member.habilidadesTecnicas.map((skill) => (
+                  <span
+                    key={skill}
+                    className="badge rounded-pill px-3 py-2"
+                    style={{ backgroundColor: "rgba(0, 158, 150, 0.12)", color: "#005C72" }}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Habilidades Pessoais (Soft Skills) */}
+          {member.habilidadesPessoais.length > 0 && (
+            <div className="mb-4">
+              <h2 className="h6 fw-bold text-uppercase text-muted mb-3">
+                <i className="bi bi-people me-2"></i>
+                Habilidades Pessoais
+              </h2>
+              <div className="d-flex flex-wrap gap-2">
+                {member.habilidadesPessoais.map((skill) => (
+                  <span
+                    key={skill}
+                    className="badge rounded-pill px-3 py-2"
+                    style={{ backgroundColor: "rgba(12, 32, 54, 0.08)", color: "#0C2036" }}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="d-flex flex-wrap gap-3 pt-3 border-top">
             <Link href="/#contato" className="btn btn-primary-custom">
