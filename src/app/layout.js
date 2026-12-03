@@ -6,10 +6,15 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-primary",
+  display: "swap",
 });
 
 export const metadata = {
-  title: "Primeira Classe | Desenvolvimento de Sistemas",
+  metadataBase: new URL("https://primeiraclasse.dev.br"),
+  title: {
+    default: "Primeira Classe | Desenvolvimento de Sistemas",
+    template: "%s | Primeira Classe",
+  },
   description:
     "Primeira Classe - Desenvolvimento de Sistemas. Criamos sistemas web, sites modernos, aplicativos e soluções digitais sob medida para transformar negócios.",
   keywords: [
@@ -20,7 +25,10 @@ export const metadata = {
     "software sob medida",
     "Primeira Classe",
   ],
-  authors: [{ name: "Primeira Classe - Desenvolvimento de Sistemas" }],
+  authors: [{ name: "Primeira Classe - Desenvolvimento de Sistemas", url: "https://primeiraclasse.dev.br" }],
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [
       { url: "/img/favicon/primeira_classe32x32.png", sizes: "32x32", type: "image/png" },
@@ -34,14 +42,16 @@ export const metadata = {
     title: "Primeira Classe | Desenvolvimento de Sistemas",
     description:
       "Primeira Classe - Desenvolvimento de Sistemas. Criamos sistemas web, sites, aplicativos e soluções digitais para seu negócio.",
-    url: "https://primeiraclasse.dev.br/",
+    url: "https://primeiraclasse.dev.br",
     locale: "pt_BR",
     images: [
       {
+        // Recomendo mover para /public/img/banner_primeira_classe.jpg
         url: "https://raw.githubusercontent.com/willianjonhy05/primeiraclassev2/refs/heads/main/img/banner_primeira_classe.jpg",
         width: 1200,
         height: 630,
-        type: "image/jpg",
+        type: "image/jpeg",
+        alt: "Primeira Classe - Desenvolvimento de Sistemas",
       },
     ],
   },
@@ -90,9 +100,9 @@ export default function RootLayout({ children }) {
         founder: [
           {
             "@type": "Person",
-            "@id": "https://primeiraclasse.dev.br/#johny-william",
+            "@id": "https://primeiraclasse.dev.br/equipe/johny-william-pereira-de-sousa",
             name: "Johny William Pereira de Sousa",
-            alternateName: ["William Sousa", "Johny William", "Johny William Pereira de Sousa"],
+            alternateName: ["William Sousa", "Johny William"],
             jobTitle: "Co-fundador, Jornalista & Desenvolvedor Web",
             url: "https://primeiraclasse.dev.br",
             alumniOf: [
@@ -108,18 +118,18 @@ export default function RootLayout({ children }) {
           },
           {
             "@type": "Person",
-            "@id": "https://primeiraclasse.dev.br/#kaleo-cordeiro",
+            "@id": "https://primeiraclasse.dev.br/equipe/kaleo-cordeiro-de-abreu",
             name: "Kaleo Cordeiro de Abreu",
-            alternateName: ["Kaleo Cordeiro", "Kaleo Abreu", "Kaleo Cordeiro de Abreu"],
+            alternateName: ["Kaleo Cordeiro", "Kaleo Abreu"],
             jobTitle: "Co-fundador & Desenvolvedor de Sistemas",
             worksFor: { "@id": "https://primeiraclasse.dev.br/#organization" },
             sameAs: ["https://github.com/Kaleo-Abreu"],
           },
           {
             "@type": "Person",
-            "@id": "https://primeiraclasse.dev.br/#roberto-carlos",
+            "@id": "https://primeiraclasse.dev.br/equipe/roberto-carlos-cavalcante-lima-filho",
             name: "Roberto Carlos Cavalcante Lima Filho",
-            alternateName: ["Roberto Carlos", "Roberto Carlos Cavalcante", "Roberto Carlos Cavalcante Lima Filho"],
+            alternateName: ["Roberto Carlos", "Roberto Carlos Cavalcante"],
             jobTitle: "Co-fundador & Desenvolvedor de Sistemas",
             worksFor: { "@id": "https://primeiraclasse.dev.br/#organization" },
             sameAs: ["https://github.com/Crvg07"],
@@ -128,9 +138,9 @@ export default function RootLayout({ children }) {
         member: [
           {
             "@type": "Person",
-            "@id": "https://primeiraclasse.dev.br/#sara-juliana",
+            "@id": "https://primeiraclasse.dev.br/equipe/sara-juliana-lima-ferreira",
             name: "Sara Juliana Lima Ferreira",
-            alternateName: ["Sara Juliana", "Sara Juliana Lima", "Sara Juliana Lima Ferreira"],
+            alternateName: ["Sara Juliana", "Sara Juliana Lima"],
             jobTitle: "Analista de Requisitos & QA",
             worksFor: { "@id": "https://primeiraclasse.dev.br/#organization" },
           },
@@ -174,25 +184,36 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={inter.variable}>
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className={inter.className}>
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-TLBF3N2T"
-          strategy="afterInteractive"
-        />
-        <Script id="gtm-init" strategy="afterInteractive">
+        {/* Google Tag Manager (Script oficial) */}
+        <Script id="gtm-script" strategy="afterInteractive">
           {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-TLBF3N2T');
           `}
         </Script>
+
+        {/* Google Tag Manager (noscript fallback) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TLBF3N2T"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
 
         {children}
       </body>
