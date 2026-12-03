@@ -68,7 +68,7 @@ export const teamMembers = [
     jobTitle: "Co-fundador & Desenvolvedor de Sistemas",
     image: "/img/time/foto_roberto_carlos.webp",
     shortBio:
-      "Desenvolve interfaces modernas, elegantes e responsivas, unindo excelência visual no front-end a recursos avançados de inteligência artificial.",
+      "Desenvolve interfaces modernas, elegantes e responsivas, unindo excelência visual a recursos avançados de inteligência artificial.",
     fullBio:
       "Co-fundador da Primeira Classe especializado em experiência do usuário (UX/UI), desenvolvimento front-end responsivo e integração de soluções baseadas em Inteligência Artificial.",
     skills: ["Front-End", "UI/UX", "Inteligência Artificial", "React / Next.js"],
