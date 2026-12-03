@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import SolutionsBanner from "@/components/SolutionsBanner";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
@@ -17,6 +18,9 @@ export default async function HomePage() {
 
       <main>
         <Hero />
+
+        {/* NOSSAS SOLUÇÕES */}
+        <SolutionsBanner />
 
         {/* SERVIÇOS */}
         <section className="services-section section-padding" id="servicos">

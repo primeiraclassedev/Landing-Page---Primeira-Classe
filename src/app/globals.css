@@ -2559,3 +2559,163 @@ section {
         font-size: 14px;
     }
 }
+
+
+/* =========================================
+   19. NOSSAS SOLUÇÕES (CARROSSEL RESPONSIVO)
+========================================= */
+
+.solutions-section {
+    background-color: var(--background-gray);
+}
+
+.solutions-carousel {
+    position: relative;
+}
+
+.solutions-carousel-viewport {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    background-color: var(--white);
+    transition: var(--transition);
+}
+
+.solutions-carousel-viewport:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(0, 158, 150, 0.35);
+}
+
+.solutions-carousel-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+}
+
+.solutions-carousel-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+}
+
+.solutions-banner-link {
+    display: block;
+}
+
+.solutions-banner-link:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.solutions-banner-picture {
+    display: block;
+    width: 100%;
+}
+
+.solutions-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.solutions-banner-link:hover .solutions-banner-img {
+    transform: scale(1.015);
+}
+
+.solutions-carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: rgba(12, 32, 54, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.solutions-carousel-btn:hover {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    box-shadow: var(--shadow-accent);
+}
+
+.solutions-carousel-btn:focus-visible {
+    outline: 2px solid #35D6C4;
+    outline-offset: 2px;
+}
+
+.solutions-carousel-btn--prev {
+    left: 16px;
+}
+
+.solutions-carousel-btn--next {
+    right: 16px;
+}
+
+.solutions-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.solutions-carousel-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50px;
+    background-color: #CBD5E1;
+    transition: var(--transition);
+}
+
+.solutions-carousel-dot:hover {
+    background-color: #94A3B8;
+}
+
+.solutions-carousel-dot.active {
+    width: 28px;
+    background: var(--gradient-primary);
+}
+
+@media (max-width: 767px) {
+    .solutions-carousel {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .solutions-carousel-viewport {
+        border-radius: var(--radius-md);
+    }
+
+    .solutions-carousel-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    .solutions-carousel-btn--prev {
+        left: 10px;
+    }
+
+    .solutions-carousel-btn--next {
+        right: 10px;
+    }
+}
+
