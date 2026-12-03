@@ -48,7 +48,7 @@ export const teamMembers = [
     jobTitle: "Analista de Requisitos & QA",
     image: "/img/time/foto_sara_juliana.webp",
     shortBio:
-      "Atua em engenharia de software, levantamento de requisitos e redação de projetos, aplicando a metodologia Scrum e testes de funções para garantir qualidade.",
+      "Atua em engenharia de software, levantamento de requisitos e redação de projetos, aplicando a metodologia Scrum e testes de funções.",
     fullBio:
       "Responsável pela engenharia de requisitos, documentação técnica, gestão ágil com Scrum e garantia de qualidade (QA) através de testes funcionais e validação de regras de negócio.",
     skills: ["Engenharia de Requisitos", "Scrum", "Quality Assurance (QA)", "Documentação"],
