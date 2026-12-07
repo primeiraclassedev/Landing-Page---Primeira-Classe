@@ -1,0 +1,100 @@
+**Política de Privacidade — Primeira Classe**
+**Última atualização:** 07 de dezembro de 2026
+
+A **Primeira Classe** ("nós", "nosso" ou "empresa"), acessível por meio do domínio **primeiraclasse.dev.br**, respeita a sua privacidade e está comprometida com a transparência e a proteção dos dados pessoais tratados em sua plataforma, em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018) e demais normas aplicáveis no Brasil.
+
+Esta Política de Privacidade descreve como coletamos, utilizamos, armazenamos, compartilhamos e protegemos as informações fornecidas pelos visitantes e potenciais clientes ("usuário" ou "titular") ao navegar em nossa landing page ou entrar em contato conosco.
+
+---
+
+### 1. Dados Pessoais Coletados
+
+Coletamos apenas os dados estritamente necessários para atender às suas solicitações, melhorar a experiência de navegação e garantir a segurança do site:
+
+* **Dados fornecidos voluntariamente pelo usuário:** Nome completo, endereço de e-mail, telefone/WhatsApp, nome da empresa ou instituição e detalhes do projeto ou mensagem enviados por meio de nossos formulários de contato, solicitação de orçamento ou canais oficiais de atendimento.
+* **Dados de navegação e telemetria:** Endereço IP, tipo e versão do navegador, sistema operacional, resolução de tela, páginas acessadas, tempo de permanência, origem do tráfego e interações no site, coletados automaticamente por meio de cookies e ferramentas de análise (como Google Tag Manager e Google Analytics / Search Console, quando ativos).
+
+---
+
+### 2. Finalidades e Bases Legais do Tratamento
+
+Os dados pessoais coletados pela Primeira Classe são tratados para as seguintes finalidades, amparadas pelas respectivas bases legais da LGPD:
+
+| Finalidade do Tratamento | Dados Utilizados | Base Legal (Art. 7º da LGPD) |
+| --- | --- | --- |
+| **Atendimento e elaboração de propostas comerciais** (responder dúvidas, agendar reuniões e enviar orçamentos de desenvolvimento de software e sites) | Nome, e-mail, telefone/WhatsApp, empresa e descrição da demanda | Procedimentos preliminares relacionados a contrato (Inciso V) ou Consentimento (Inciso I) |
+| **Comunicação institucional e relacionamento** (envio de retornos sobre solicitações e atualizações relevantes sobre nossos serviços) | Nome, e-mail e telefone | Legítimo interesse (Inciso IX) ou Consentimento (Inciso I) |
+| **Análise de desempenho, SEO e melhoria da experiência** (mensurar acessos, identificar falhas técnicas e otimizar a usabilidade da landing page) | Dados de navegação, cookies analíticos e métricas de acesso | Legítimo interesse (Inciso IX) ou Consentimento para cookies não essenciais (Inciso I) |
+| **Segurança e prevenção a fraudes** (proteger a infraestrutura contra acessos não autorizados, spam e ataques automatizados) | Endereço IP e logs técnicos de acesso | Legítimo interesse (Inciso IX) e Cumprimento de obrigação legal/regulatória (Inciso II) |
+
+---
+
+### 3. Uso de Cookies e Tecnologias Semelhantes
+
+Utilizamos cookies e tecnologias de rastreamento para assegurar o funcionamento adequado da página e compreender como os visitantes interagem com nosso conteúdo:
+
+* **Cookies Estritamente Necessários:** Indispensáveis para o carregamento correto das páginas, segurança da conexão (HTTPS) e funcionamento básico da aplicação.
+* **Cookies Analíticos e de Desempenho:** Auxiliam na contagem de visitas, identificação de páginas mais acessadas e avaliação da origem do tráfego (por exemplo, via Google Tag Manager / Google Analytics).
+
+Você pode gerenciar, bloquear ou excluir cookies a qualquer momento diretamente nas configurações do seu navegador. A desativação de determinados cookies pode afetar parcialmente algumas funcionalidades de navegação.
+
+---
+
+### 4. Compartilhamento de Dados com Terceiros
+
+A **Primeira Classe não comercializa, aluga ou vende** dados pessoais de seus usuários sob nenhuma hipótese. O compartilhamento ocorre exclusivamente quando necessário para a operação técnica da plataforma ou cumprimento de obrigações legais:
+
+* **Provedores de infraestrutura e hospedagem:** Serviços de nuvem, hospedagem web, entrega de conteúdo (CDN) e registro de domínio (como Vercel, Firebase Hosting e servidores gerenciados).
+* **Ferramentas de análise e comunicação:** Plataformas de mensuração de audiência e gestão de tags (Google) ou serviços de disparo de e-mail e atendimento via WhatsApp acionados pelo próprio usuário.
+* **Autoridades públicas ou judiciais:** Mediante requisição formal, ordem judicial ou obrigação legal prevista na legislação brasileira.
+
+Todos os parceiros e operadores técnicos adotam padrões reconhecidos de segurança da informação e conformidade com leis de proteção de dados.
+
+---
+
+### 5. Armazenamento, Retenção e Segurança dos Dados
+
+Adotamos medidas técnicas e administrativas aptas a proteger os dados pessoais contra acessos não autorizados, perda, alteração ou destruição indevida, incluindo:
+
+* Criptografia em trânsito por meio de protocolo **HTTPS/TLS** em todo o domínio `primeiraclasse.dev.br`;
+* Controle de acesso restrito aos dados enviados pelos formulários, limitado aos integrantes autorizados da equipe da Primeira Classe;
+* Boas práticas de desenvolvimento seguro e monitoramento contínuo de infraestrutura.
+
+Os dados pessoais são mantidos apenas pelo período necessário para cumprir as finalidades para as quais foram coletados, respeitando prazos legais, regulatórios ou de exercício regular de direitos.
+
+---
+
+### 6. Direitos dos Titulares de Dados (LGPD)
+
+Nos termos do artigo 18 da LGPD, você pode exercer, a qualquer momento e mediante requisição gratuita, os seguintes direitos em relação aos seus dados pessoais:
+
+1. **Confirmação e acesso:** Saber se tratamos seus dados e solicitar uma cópia das informações armazenadas;
+2. **Correção:** Solicitar a atualização ou retificação de dados incompletos, inexatos ou desatualizados;
+3. **Anonimização, bloqueio ou eliminação:** Requerer a exclusão ou bloqueio de dados desnecessários, excessivos ou tratados em desconformidade com a lei;
+4. **Portabilidade:** Solicitar a transferência dos seus dados a outro fornecedor de serviço, observados os segredos comercial e industrial;
+5. **Eliminação dos dados tratados com consentimento:** Pedir a exclusão de dados cuja base legal seja o seu consentimento;
+6. **Informação sobre compartilhamento:** Saber com quais entidades públicas ou privadas compartilhamos seus dados;
+7. **Revogação do consentimento:** Retirar seu consentimento a qualquer momento, sem afetar a licitude do tratamento realizado anteriormente.
+
+---
+
+### 7. Links para Sites de Terceiros
+
+Nossa landing page pode conter links para projetos do nosso portfólio (como *FindLog* e *Cardápio Semanal – Refeitório IFPI*), redes sociais (LinkedIn, Instagram, GitHub, Medium) ou canais externos de atendimento. Esta Política de Privacidade aplica-se exclusivamente ao site da **Primeira Classe**, não nos responsabilizando pelas práticas de privacidade ou conteúdos de plataformas externas. Recomendamos a leitura das políticas de cada serviço acessado.
+
+---
+
+### 8. Atualizações desta Política de Privacidade
+
+Esta Política de Privacidade poderá ser atualizada periodicamente para refletir melhorias em nossos serviços, alterações tecnológicas ou adequações legais. Sempre que houver modificações relevantes, a data de **"Última atualização"** no topo desta página será revisada.
+
+---
+
+### 9. Contato e Encarregado pelo Tratamento de Dados
+
+Para esclarecer dúvidas sobre esta Política de Privacidade ou exercer seus direitos previstos na LGPD, entre em contato com a equipe da **Primeira Classe** pelos canais oficiais disponíveis em **[https://primeiraclasse.dev.br](https://primeiraclasse.dev.br)** ou envie uma solicitação para:
+
+* **Controlador:** Primeira Classe — Desenvolvimento de Sistemas e Soluções Web
+* **Localização:** Teresina, Piauí, Brasil
+* **Site oficial:** [primeiraclasse.dev.br](https://primeiraclasse.dev.br)
+* **E-mail para assuntos de privacidade:** `contato@primeiraclasse.dev.br` *(ajuste para o endereço de e-mail oficial ativo no domínio)*

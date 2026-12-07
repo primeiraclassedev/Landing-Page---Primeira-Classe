@@ -432,6 +432,14 @@ export default async function HomePage() {
                       >
                         <i className="bi bi-instagram"></i>
                       </a>
+                      <a
+                        href="https://x.com/primeiraclassed"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="X da Primeira Classe"
+                      >
+                        <i className="bi bi-twitter-x"></i>
+                      </a>
                     </div>
                   </div>
                 </Reveal>
