@@ -17,6 +17,7 @@ export const metadata = {
   },
   description:
     "Primeira Classe - Desenvolvimento de Sistemas. Criamos sistemas web, sites modernos, aplicativos e soluções digitais sob medida para transformar negócios.",
+    applicationName: "Primeira Classe",
   keywords: [
     "desenvolvimento de sistemas",
     "desenvolvimento web",
@@ -25,13 +26,21 @@ export const metadata = {
     "software sob medida",
     "Primeira Classe",
   ],
-  authors: [{ name: "Primeira Classe - Desenvolvimento de Sistemas", url: "https://primeiraclasse.dev.br" }],
+  authors: [
+    { name: "Johny William Pereira de Sousa", url: "https://primeiraclasse.dev.br" },
+    { name: "Kaleo Cordeiro de Abreu" },
+    { name: "Roberto Carlos Cavalcante Lima Filho" },
+  ],
+  creator: "Primeira Classe Desenvolvimento de Sistemas",
+  publisher: "Primeira Classe Desenvolvimento de Sistemas",
+  category: "Technology",
   alternates: {
-    canonical: "/",
+    canonical: "https://primeiraclasse.dev.br",
   },
   icons: {
     icon: [
       { url: "/img/favicon/primeira_classe32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/img/favicon/primeira_classe180x180.png", sizes: "180x180", type: "image/png" },
       { url: "/img/favicon/primeira_classe192x192.png", sizes: "192x192", type: "image/png" },
     ],
     apple: "/img/favicon/primeira_classe180x180.png",
@@ -47,7 +56,7 @@ export const metadata = {
     images: [
       {
         // Recomendo mover para /public/img/banner_primeira_classe.jpg
-        url: "https://raw.githubusercontent.com/willianjonhy05/primeiraclassev2/refs/heads/main/img/banner_primeira_classe.jpg",
+        url: "/img/banner_primeira_classe.jpg",
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -62,7 +71,7 @@ export const metadata = {
     description:
       "Primeira Classe - Desenvolvimento de Sistemas. Criamos sistemas web, sites, aplicativos e soluções digitais para seu negócio.",
     images: [
-      "https://raw.githubusercontent.com/willianjonhy05/primeiraclassev2/refs/heads/main/img/banner_primeira_classe.jpg",
+      "/img/banner_primeira_classe.jpg",
     ],
   },
 };
@@ -83,7 +92,7 @@ export default function RootLayout({ children }) {
         url: "https://primeiraclasse.dev.br",
         logo: {
           "@type": "ImageObject",
-          url: "https://primeiraclasse.dev.br/assets/logo.png",
+          url: "https://www.primeiraclasse.dev.br/img/Logotipo%20tecnol%C3%B3gico%20de%20crescimento%20azul%20e%20teal.png",
         },
         description:
           "Empresa especializada no desenvolvimento de sistemas online, aplicações web sob medida, APIs e plataformas corporativas de alta performance.",
@@ -93,10 +102,22 @@ export default function RootLayout({ children }) {
           addressRegion: "PI",
           addressCountry: "BR",
         },
-        areaServed: {
-          "@type": "Country",
-          name: "Brasil",
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: -5.0892,
+          longitude: -42.8019,
         },
+        areaServed: [
+          { "@type": "City", name: "Teresina" },
+          { "@type": "State", name: "Piauí" },
+          { "@type": "Country", name: "Brasil" },
+        ],
+        knowsLanguage: "pt-BR",
+        // Adicione aqui o Instagram, LinkedIn ou GitHub oficial da empresa
+        sameAs: [
+          "https://github.com/primeiraclassedev",
+          "https://www.instagram.com/primeiraclassedev/",
+        ],
         founder: [
           {
             "@type": "Person",

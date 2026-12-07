@@ -24,33 +24,43 @@ export async function generateMetadata({ params }) {
 
   if (!member) {
     return {
-      title: "Membro não encontrado | Primeira Classe",
+      title: "Membro não encontrado",
       robots: { index: false, follow: false },
     };
   }
 
   const pageUrl = `${BASE_URL}/equipe/${member.slug}`;
-  const title = `${member.nome_artistico} (${member.funcao}) | Equipe Primeira Classe`;
+  // O layout.js já aplica o template "%s | Primeira Classe"
+  const pageTitle = `${member.nome_artistico} — ${member.funcao}`;
+  const fullSocialTitle = `${member.nome_artistico} (${member.funcao}) | Primeira Classe`;
   const imageUrl = getAbsoluteAvatarUrl(member.avatar_url);
 
+  const nameParts = member.nome_completo.trim().split(" ");
+  const firstName = nameParts[0];
+  const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : "";
+
   return {
-    title,
+    title: pageTitle,
     description: `${member.nome_completo} — ${member.funcao} na Primeira Classe Desenvolvimento de Sistemas. ${member.biografia_resumida}`,
-    keywords: [
-      member.nome_completo,
-      member.nome_artistico,
-      member.funcao,
-      ...member.habilidadesTecnicas,
-      ...member.habilidadesPessoais,
-      "Primeira Classe",
-      "Teresina",
-    ],
     alternates: {
       canonical: pageUrl,
     },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     openGraph: {
       type: "profile",
-      title,
+      firstName,
+      lastName,
+      username: member.slug,
+      title: fullSocialTitle,
       description: member.biografia_resumida,
       url: pageUrl,
       siteName: "Primeira Classe",
@@ -60,13 +70,14 @@ export async function generateMetadata({ params }) {
           url: imageUrl,
           width: 800,
           height: 800,
-          alt: `Foto de ${member.nome_artistico}`,
+          alt: `Foto de ${member.nome_artistico} - ${member.funcao} na Primeira Classe`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      site: "@primeiraclassedev",
+      title: fullSocialTitle,
       description: member.biografia_resumida,
       images: [imageUrl],
     },
@@ -104,7 +115,7 @@ async function MemberProfileContent({ paramsPromise }) {
 
   const sameAsLinks = socialItems.map((item) => item.href);
 
-  // Dados Estruturados: ProfilePage + Person
+  // Dados Estruturados: ProfilePage + Person + BreadcrumbList
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -112,24 +123,57 @@ async function MemberProfileContent({ paramsPromise }) {
         "@type": "ProfilePage",
         "@id": `${pageUrl}#profilepage`,
         url: pageUrl,
-        name: `${member.nome_artistico} | Equipe Primeira Classe`,
+        name: `${member.nome_artistico} (${member.funcao}) | Primeira Classe`,
+        inLanguage: "pt-BR",
+        isPartOf: { "@id": `${BASE_URL}/#website` },
         dateModified: member.updated_at || undefined,
         mainEntity: {
           "@type": "Person",
+          // IMPORTANTE: Use esse mesmo @id no layout.js para unificar as entidades
           "@id": `${BASE_URL}/#${member.slug}`,
           name: member.nome_completo,
           alternateName: member.nome_artistico,
           jobTitle: member.funcao,
-          description: member.biografia_ampliada,
+          description: member.biografia_ampliada || member.biografia_resumida,
           email: member.email || undefined,
-          image: imageUrl,
+          image: {
+            "@type": "ImageObject",
+            url: imageUrl,
+          },
           url: pageUrl,
-          knowsAbout: [...member.habilidadesTecnicas, ...member.habilidadesPessoais],
+          knowsAbout: [
+            ...(member.habilidadesTecnicas || []),
+            ...(member.habilidadesPessoais || []),
+          ],
           worksFor: {
             "@id": `${BASE_URL}/#organization`,
           },
           sameAs: sameAsLinks,
         },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Início",
+            item: BASE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Equipe",
+            item: `${BASE_URL}/#equipe`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: member.nome_artistico,
+            item: pageUrl,
+          },
+        ],
       },
     ],
   };
@@ -138,7 +182,9 @@ async function MemberProfileContent({ paramsPromise }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
       />
 
       <article className="member-profile-card">
@@ -148,7 +194,10 @@ async function MemberProfileContent({ paramsPromise }) {
             <div className="member-avatar-frame">
               <img
                 src={member.avatar_url || "/img/logo_dois_primeira_classe.jpg"}
-                alt={`Foto de ${member.nome_artistico}`}
+                alt={`Foto de ${member.nome_artistico}, ${member.funcao} na Primeira Classe`}
+                width={400}
+                height={400}
+                loading="eager"
                 className="member-avatar-img"
               />
             </div>
@@ -210,10 +259,10 @@ async function MemberProfileContent({ paramsPromise }) {
               </div>
             )}
 
-            {(member.habilidadesTecnicas.length > 0 ||
-              member.habilidadesPessoais.length > 0) && (
+            {((member.habilidadesTecnicas?.length > 0) ||
+              (member.habilidadesPessoais?.length > 0)) && (
               <div className="member-skills-wrapper">
-                {member.habilidadesTecnicas.length > 0 && (
+                {member.habilidadesTecnicas?.length > 0 && (
                   <div>
                     <h2 className="member-section-heading">
                       <span className="member-section-icon">
@@ -234,7 +283,7 @@ async function MemberProfileContent({ paramsPromise }) {
                   </div>
                 )}
 
-                {member.habilidadesPessoais.length > 0 && (
+                {member.habilidadesPessoais?.length > 0 && (
                   <div>
                     <h2 className="member-section-heading">
                       <span className="member-section-icon">

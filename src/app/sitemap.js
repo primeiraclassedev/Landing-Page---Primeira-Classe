@@ -1,38 +1,55 @@
 import { getActiveTeamMembers } from "@/lib/teamService";
 
-export default async function sitemap() {
-  const baseUrl = "https://primeiraclasse.dev.br";
-  const members = await getActiveTeamMembers();
-  const safeMembers = Array.isArray(members) ? members : [];
+export const revalidate = 3600; // Revalida o cache do sitemap a cada 1 hora
 
-  // Usa a última atualização do banco como referência para a Home
+const BASE_URL = "https://primeiraclasse.dev.br";
+const FALLBACK_DATE = new Date("2026-12-01T00:00:00Z");
+
+function parseValidDate(dateValue, fallback = FALLBACK_DATE) {
+  if (!dateValue) return fallback;
+  const parsed = new Date(dateValue);
+  return Number.isNaN(parsed.getTime()) ? fallback : parsed;
+}
+
+function getAbsoluteImageUrl(avatarUrl) {
+  if (!avatarUrl) return `${BASE_URL}/img/banner_primeira_classe.jpg`;
+  return avatarUrl.startsWith("http") ? avatarUrl : `${BASE_URL}${avatarUrl}`;
+}
+
+export default async function sitemap() {
+  const members = await getActiveTeamMembers();
+  const safeMembers = Array.isArray(members)
+    ? members.filter((member) => Boolean(member?.slug))
+    : [];
+
+  // Calcula a data mais recente válida entre os membros (evita 1970-01-01 ou Invalid Date)
+  const validTimestamps = safeMembers
+    .map((m) => (m.updated_at ? new Date(m.updated_at).getTime() : NaN))
+    .filter((ts) => !Number.isNaN(ts) && ts > 0);
+
   const latestUpdate =
-    safeMembers.length > 0
-      ? new Date(
-          Math.max(
-            ...safeMembers.map((m) =>
-              m.updated_at ? new Date(m.updated_at).getTime() : 0
-            )
-          )
-        )
-      : new Date("2026-12-01T00:00:00Z");
+    validTimestamps.length > 0
+      ? new Date(Math.max(...validTimestamps))
+      : FALLBACK_DATE;
 
   const memberUrls = safeMembers.map((member) => ({
-    url: `${baseUrl}/equipe/${member.slug}`,
-    lastModified: member.updated_at ? new Date(member.updated_at) : latestUpdate,
+    url: `${BASE_URL}/equipe/${member.slug}`,
+    lastModified: parseValidDate(member.updated_at, latestUpdate),
     changeFrequency: "monthly",
     priority: 0.8,
+    images: [getAbsoluteImageUrl(member.avatar_url)],
   }));
 
   return [
     {
-      url: baseUrl,
+      url: BASE_URL,
       lastModified: latestUpdate,
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [`${BASE_URL}/img/banner_primeira_classe.jpg`],
     },
     {
-      url: `${baseUrl}/links`,
+      url: `${BASE_URL}/links`,
       lastModified: latestUpdate,
       changeFrequency: "monthly",
       priority: 0.7,
