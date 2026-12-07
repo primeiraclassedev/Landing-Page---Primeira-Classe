@@ -1,6 +1,5 @@
+import { cacheLife } from "next/cache";
 import { getActiveTeamMembers } from "@/lib/teamService";
-
-export const revalidate = 3600; // Revalida o cache do sitemap a cada 1 hora
 
 const BASE_URL = "https://primeiraclasse.dev.br";
 const FALLBACK_DATE = new Date("2026-12-01T00:00:00Z");
@@ -17,12 +16,14 @@ function getAbsoluteImageUrl(avatarUrl) {
 }
 
 export default async function sitemap() {
+  "use cache";
+  cacheLife("hours");
+
   const members = await getActiveTeamMembers();
   const safeMembers = Array.isArray(members)
     ? members.filter((member) => Boolean(member?.slug))
     : [];
 
-  // Calcula a data mais recente válida entre os membros (evita 1970-01-01 ou Invalid Date)
   const validTimestamps = safeMembers
     .map((m) => (m.updated_at ? new Date(m.updated_at).getTime() : NaN))
     .filter((ts) => !Number.isNaN(ts) && ts > 0);
