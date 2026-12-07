@@ -409,7 +409,7 @@ export default async function HomePage() {
                     <span>Conecte-se conosco</span>
                     <div className="social-links">
                       <a
-                        href="https://linkedin.com/"
+                        href="https://www.linkedin.com/company/primeira-classe-dev"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="LinkedIn da Primeira Classe"
