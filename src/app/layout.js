@@ -35,7 +35,7 @@ export const metadata = {
   publisher: "Primeira Classe Desenvolvimento de Sistemas",
   category: "Technology",
   alternates: {
-    canonical: "https://primeiraclasse.dev.br",
+    canonical: "https://www.primeiraclasse.dev.br",
   },
   icons: {
     icon: [
@@ -54,7 +54,7 @@ export const metadata = {
     title: "Primeira Classe | Desenvolvimento de Sistemas",
     description:
       "Primeira Classe - Desenvolvimento de Sistemas. Criamos sistemas web, sites, aplicativos e soluções digitais para seu negócio.",
-    url: "https://primeiraclasse.dev.br",
+    url: "https://www.primeiraclasse.dev.br",
     locale: "pt_BR",
     images: [
       {
