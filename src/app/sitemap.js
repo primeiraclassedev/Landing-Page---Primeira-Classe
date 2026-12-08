@@ -55,6 +55,12 @@ export default async function sitemap() {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${BASE_URL}/politica-de-privacidade`,
+      lastModified: latestUpdate,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     ...memberUrls,
   ];
 }
