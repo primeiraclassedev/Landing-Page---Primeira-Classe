@@ -106,10 +106,13 @@ export default function BlogIndexPage() {
 
       <main style={{ paddingTop: "130px", paddingBottom: "90px", minHeight: "80vh" }}>
         <div className="container">
-          <nav aria-label="breadcrumb" className="mb-4">
-            <ol className="breadcrumb justify-content-center">
+          <nav aria-label="breadcrumb" className="blog-breadcrumb is-centered mb-4">
+            <ol className="breadcrumb">
               <li className="breadcrumb-item">
-                <Link href="/">Início</Link>
+                <Link href="/">
+                  <i className="bi bi-house-door" aria-hidden="true"></i>
+                  Início
+                </Link>
               </li>
               <li className="breadcrumb-item active" aria-current="page">
                 Blog
