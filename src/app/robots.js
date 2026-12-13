@@ -4,6 +4,6 @@ export default function robots() {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://primeiraclasse.dev.br/sitemap.xml",
+    sitemap: "https://www.primeiraclasse.dev.br/sitemap.xml",
   };
 }
