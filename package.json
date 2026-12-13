@@ -12,7 +12,9 @@
     "@supabase/supabase-js": "^2.120.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
+    "gray-matter": "^4.0.3",
     "next": "16.4.6",
+    "next-mdx-remote": "^6.0.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
