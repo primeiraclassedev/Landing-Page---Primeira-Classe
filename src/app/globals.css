@@ -2719,3 +2719,95 @@ section {
     }
 }
 
+
+/* ==========================================================================
+   Blog — Breadcrumb
+   ========================================================================== */
+
+.blog-breadcrumb {
+    display: flex;
+}
+
+.blog-breadcrumb.is-centered {
+    justify-content: center;
+}
+
+.blog-breadcrumb .breadcrumb {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 8px 18px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.blog-breadcrumb .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-secondary);
+}
+
+.blog-breadcrumb .breadcrumb-item + .breadcrumb-item {
+    padding-left: 0;
+}
+
+.blog-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    content: "\F285"; /* bi-chevron-right */
+    font-family: "bootstrap-icons";
+    font-size: 0.7rem;
+    color: var(--text-light);
+    padding: 0 8px;
+    float: none;
+}
+
+.blog-breadcrumb .breadcrumb-item a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.blog-breadcrumb .breadcrumb-item a:hover,
+.blog-breadcrumb .breadcrumb-item a:focus-visible {
+    color: var(--accent-dark);
+    background: rgba(0, 158, 150, 0.08);
+}
+
+.blog-breadcrumb .breadcrumb-item a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.blog-breadcrumb .breadcrumb-item.active {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(0, 158, 150, 0.10);
+    color: var(--accent-dark);
+    font-weight: 600;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+@media (max-width: 575px) {
+    .blog-breadcrumb .breadcrumb {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .blog-breadcrumb .breadcrumb-item.active {
+        max-width: 160px;
+    }
+}

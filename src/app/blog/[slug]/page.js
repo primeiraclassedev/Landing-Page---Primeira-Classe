@@ -175,13 +175,19 @@ async function BlogPostContent({ paramsPromise }) {
 
       <div className="row justify-content-center">
         <div className="col-lg-8">
-          <nav aria-label="breadcrumb" className="mb-4">
+          <nav aria-label="breadcrumb" className="blog-breadcrumb mb-4">
             <ol className="breadcrumb">
               <li className="breadcrumb-item">
-                <Link href="/">Início</Link>
+                <Link href="/">
+                  <i className="bi bi-house-door" aria-hidden="true"></i>
+                  Início
+                </Link>
               </li>
               <li className="breadcrumb-item">
-                <Link href="/blog">Blog</Link>
+                <Link href="/blog">
+                  <i className="bi bi-journal-text" aria-hidden="true"></i>
+                  Blog
+                </Link>
               </li>
               <li className="breadcrumb-item active" aria-current="page">
                 {post.category}
