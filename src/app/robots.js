@@ -1,5 +1,5 @@
 export default function robots() {
-  const baseUrl = "https://www.primeiraclasse.dev.br";
+  const baseUrl = "https://primeiraclasse.dev.br";
 
   return {
     rules: [

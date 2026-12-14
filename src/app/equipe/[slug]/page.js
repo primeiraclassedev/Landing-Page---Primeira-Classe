@@ -4,7 +4,7 @@ import { getActiveTeamMembers, getMemberBySlug } from "@/lib/teamService";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const BASE_URL = "https://www.primeiraclasse.dev.br";
+const BASE_URL = "https://primeiraclasse.dev.br";
 
 function getAbsoluteAvatarUrl(avatarUrl) {
   if (!avatarUrl) return `${BASE_URL}/img/banner_primeira_classe.jpg`;

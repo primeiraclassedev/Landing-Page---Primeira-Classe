@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import { getActiveTeamMembers } from "@/lib/teamService";
 import { getAllPosts } from "@/lib/blogService";
 
-const BASE_URL = "https://www.primeiraclasse.dev.br";
+const BASE_URL = "https://primeiraclasse.dev.br";
 const FALLBACK_DATE = new Date("2026-12-01T00:00:00Z");
 
 function parseValidDate(dateValue, fallback = FALLBACK_DATE) {

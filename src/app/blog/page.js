@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getAllPosts } from "@/lib/blogService";
 
-const BASE_URL = "https://www.primeiraclasse.dev.br";
+const BASE_URL = "https://primeiraclasse.dev.br";
 
 export const metadata = {
   title: "Blog & Conteúdos Técnicos | Primeira Classe",

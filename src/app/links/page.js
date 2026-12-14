@@ -19,14 +19,14 @@ export const metadata = {
   description:
     "Sistemas, sites e aplicativos sob medida. Acesse nossos projetos, portfólio e canais de atendimento direto da Primeira Classe.",
   alternates: {
-    canonical: "https://www.primeiraclasse.dev.br/links",
+    canonical: "https://primeiraclasse.dev.br/links",
   },
   openGraph: {
     type: "website",
     title: "Primeira Classe — Desenvolvimento de Sistemas",
     description: "Sistemas, sites e aplicativos sob medida. Sua ideia merece primeira classe.",
-    url: "https://www.primeiraclasse.dev.br/links",
-    images: [{ url: "https://www.primeiraclasse.dev.br/img/logo-horizontal.png" }],
+    url: "https://primeiraclasse.dev.br/links",
+    images: [{ url: "https://primeiraclasse.dev.br/img/logo-horizontal.png" }],
   },
 };
 
