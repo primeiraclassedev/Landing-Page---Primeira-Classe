@@ -92,9 +92,9 @@ Esta Política de Privacidade poderá ser atualizada periodicamente para refleti
 
 ### 9. Contato e Encarregado pelo Tratamento de Dados
 
-Para esclarecer dúvidas sobre esta Política de Privacidade ou exercer seus direitos previstos na LGPD, entre em contato com a equipe da **Primeira Classe** pelos canais oficiais disponíveis em **[https://primeiraclasse.dev.br](https://primeiraclasse.dev.br)** ou envie uma solicitação para:
+Para esclarecer dúvidas sobre esta Política de Privacidade ou exercer seus direitos previstos na LGPD, entre em contato com a equipe da **Primeira Classe** pelos canais oficiais disponíveis em **[https://www.primeiraclasse.dev.br](https://www.primeiraclasse.dev.br)** ou envie uma solicitação para:
 
 * **Controlador:** Primeira Classe — Desenvolvimento de Sistemas e Soluções Web
 * **Localização:** Teresina, Piauí, Brasil
-* **Site oficial:** [primeiraclasse.dev.br](https://primeiraclasse.dev.br)
+* **Site oficial:** [primeiraclasse.dev.br](https://www.primeiraclasse.dev.br)
 * **E-mail para assuntos de privacidade:** `contato@primeiraclasse.dev.br` *(ajuste para o endereço de e-mail oficial ativo no domínio)*

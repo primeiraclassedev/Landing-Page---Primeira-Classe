@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://primeiraclasse.dev.br"),
+  metadataBase: new URL("https://www.primeiraclasse.dev.br"),
   title: {
     default: "Primeira Classe | Desenvolvimento de Sistemas",
     template: "%s | Primeira Classe",
@@ -27,7 +27,7 @@ export const metadata = {
     "Primeira Classe",
   ],
   authors: [
-    { name: "Johny William Pereira de Sousa", url: "https://primeiraclasse.dev.br" },
+    { name: "Johny William Pereira de Sousa", url: "https://www.primeiraclasse.dev.br" },
     { name: "Kaleo Cordeiro de Abreu" },
     { name: "Roberto Carlos Cavalcante Lima Filho" },
   ],
@@ -89,10 +89,10 @@ export default function RootLayout({ children }) {
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://primeiraclasse.dev.br/#organization",
+        "@id": "https://www.primeiraclasse.dev.br/#organization",
         name: "Primeira Classe Desenvolvimento de Sistemas",
         alternateName: "Primeira Classe",
-        url: "https://primeiraclasse.dev.br",
+        url: "https://www.primeiraclasse.dev.br",
         logo: {
           "@type": "ImageObject",
           url: "https://www.primeiraclasse.dev.br/img/Logotipo%20tecnol%C3%B3gico%20de%20crescimento%20azul%20e%20teal.png",
@@ -124,16 +124,16 @@ export default function RootLayout({ children }) {
         founder: [
           {
             "@type": "Person",
-            "@id": "https://primeiraclasse.dev.br/equipe/johny-william-pereira-de-sousa",
+            "@id": "https://www.primeiraclasse.dev.br/equipe/johny-william-pereira-de-sousa",
             name: "Johny William Pereira de Sousa",
             alternateName: ["William Sousa", "Johny William"],
             jobTitle: "Co-fundador, Jornalista & Desenvolvedor Web",
-            url: "https://primeiraclasse.dev.br",
+            url: "https://www.primeiraclasse.dev.br",
             alumniOf: [
               { "@type": "CollegeOrUniversity", name: "Universidade Federal do Piauí" },
               { "@type": "CollegeOrUniversity", name: "Instituto Federal do Piauí" },
             ],
-            worksFor: { "@id": "https://primeiraclasse.dev.br/#organization" },
+            worksFor: { "@id": "https://www.primeiraclasse.dev.br/#organization" },
             sameAs: [
               "https://github.com/willianjonhy05",
               "https://www.instagram.com/euwilliamsousa/",
@@ -142,31 +142,31 @@ export default function RootLayout({ children }) {
           },
           {
             "@type": "Person",
-            "@id": "https://primeiraclasse.dev.br/equipe/kaleo-cordeiro-de-abreu",
+            "@id": "https://www.primeiraclasse.dev.br/equipe/kaleo-cordeiro-de-abreu",
             name: "Kaleo Cordeiro de Abreu",
             alternateName: ["Kaleo Cordeiro", "Kaleo Abreu"],
             jobTitle: "Co-fundador & Desenvolvedor de Sistemas",
-            worksFor: { "@id": "https://primeiraclasse.dev.br/#organization" },
+            worksFor: { "@id": "https://www.primeiraclasse.dev.br/#organization" },
             sameAs: ["https://github.com/Kaleo-Abreu"],
           },
           {
             "@type": "Person",
-            "@id": "https://primeiraclasse.dev.br/equipe/roberto-carlos-cavalcante-lima-filho",
+            "@id": "https://www.primeiraclasse.dev.br/equipe/roberto-carlos-cavalcante-lima-filho",
             name: "Roberto Carlos Cavalcante Lima Filho",
             alternateName: ["Roberto Carlos", "Roberto Carlos Cavalcante"],
             jobTitle: "Co-fundador & Desenvolvedor de Sistemas",
-            worksFor: { "@id": "https://primeiraclasse.dev.br/#organization" },
+            worksFor: { "@id": "https://www.primeiraclasse.dev.br/#organization" },
             sameAs: ["https://github.com/Crvg07"],
           },
         ],
         member: [
           {
             "@type": "Person",
-            "@id": "https://primeiraclasse.dev.br/equipe/sara-juliana-lima-ferreira",
+            "@id": "https://www.primeiraclasse.dev.br/equipe/sara-juliana-lima-ferreira",
             name: "Sara Juliana Lima Ferreira",
             alternateName: ["Sara Juliana", "Sara Juliana Lima"],
             jobTitle: "Analista de Requisitos & QA",
-            worksFor: { "@id": "https://primeiraclasse.dev.br/#organization" },
+            worksFor: { "@id": "https://www.primeiraclasse.dev.br/#organization" },
           },
         ],
         knowsAbout: [
@@ -180,19 +180,19 @@ export default function RootLayout({ children }) {
       },
       {
         "@type": "WebSite",
-        "@id": "https://primeiraclasse.dev.br/#website",
-        url: "https://primeiraclasse.dev.br",
+        "@id": "https://www.primeiraclasse.dev.br/#website",
+        url: "https://www.primeiraclasse.dev.br",
         name: "Primeira Classe | Sistemas Online de Alta Performance",
         description:
           "Desenvolvimento de sistemas online, plataformas corporativas e soluções digitais sob medida.",
-        publisher: { "@id": "https://primeiraclasse.dev.br/#organization" },
+        publisher: { "@id": "https://www.primeiraclasse.dev.br/#organization" },
         inLanguage: "pt-BR",
       },
       {
         "@type": "Service",
-        "@id": "https://primeiraclasse.dev.br/#service",
+        "@id": "https://www.primeiraclasse.dev.br/#service",
         serviceType: "Desenvolvimento de Sistemas Web e Software Sob Medida",
-        provider: { "@id": "https://primeiraclasse.dev.br/#organization" },
+        provider: { "@id": "https://www.primeiraclasse.dev.br/#organization" },
         areaServed: { "@type": "Country", name: "Brasil" },
         hasOfferCatalog: {
           "@type": "OfferCatalog",

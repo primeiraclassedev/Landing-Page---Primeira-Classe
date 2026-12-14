@@ -280,7 +280,7 @@ export default function LinksClient() {
           <div className="links__list">
             <a
               className="link-card link-card--media links-reveal"
-              href="https://primeiraclasse.dev.br/findlog/"
+              href="https://www.primeiraclasse.dev.br/findlog/"
               target="_blank"
               rel="noopener noreferrer"
             >

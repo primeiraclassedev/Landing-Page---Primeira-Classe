@@ -7,7 +7,7 @@ export const metadata = {
   description:
     "Saiba como a Primeira Classe Desenvolvimento de Sistemas coleta, utiliza, armazena e protege seus dados pessoais em conformidade com a LGPD.",
   alternates: {
-    canonical: "https://primeiraclasse.dev.br/politica-de-privacidade",
+    canonical: "https://www.primeiraclasse.dev.br/politica-de-privacidade",
   },
   robots: {
     index: true,
