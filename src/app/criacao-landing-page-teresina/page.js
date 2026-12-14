@@ -10,7 +10,7 @@ import "./landing-teresina.css";
 const TITLE = "Criação de Landing Page e Site Profissional em Teresina | Primeira Classe";
 const DESCRIPTION =
   "Landing pages e páginas institucionais rápidas, otimizadas para o Google e integradas ao WhatsApp para empresas e profissionais liberais de Teresina e do Piauí.";
-const OG_IMAGE = `${SITE_URL}/img/banner_primeira_classe.jpg`;
+const OG_IMAGE = `${SITE_URL}/img/blog/desenvolvimento-sistemas-teresina.png`;
 
 export const metadata = {
   title: TITLE,

@@ -70,7 +70,7 @@ export default async function HomePage() {
                       Desenvolvemos sites institucionais modernos, responsivos e landing pages
                       estratégicas para fortalecer sua marca e converter visitantes.
                     </p>
-                    <a href="#contato" className="service-link">
+                    <a href="/criacao-landing-page-teresina" className="service-link">
                       Quero meu site
                       <i className="bi bi-arrow-up-right"></i>
                     </a>
