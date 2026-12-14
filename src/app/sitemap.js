@@ -85,6 +85,12 @@ export default async function sitemap() {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: `${BASE_URL}/criacao-landing-page-teresina`,
+      lastModified: latestUpdate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
     ...postUrls,
     ...memberUrls,
   ];
