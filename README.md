@@ -26,118 +26,117 @@ Plataforma web oficial da **Primeira Classe — Desenvolvimento de Sistemas**, r
 ## Estrutura do Projeto
 
 ```text
-```
-📦 
-├─ .gitignore
-├─ .politica_de_privacidade.txt
-├─ AGENTS.md
-├─ LICENSE
-├─ README.md
-├─ content
-│  └─ blog
-│     ├─ anuncios-no-instagram-sem-landing-page-por-que-voce-esta-jogando-dinheiro-fora-no-trafego-pago.mdx
-│     ├─ como-aparecer-no-google-quando-buscarem-pelo-seu-servico-em-teresina.mdx
-│     ├─ como-aplicar-inteligencia-artificial-e-automacao-nos-processos-da-empresa.mdx
-│     ├─ como-uma-landing-page-rapida-aumenta-vendas-e-reduz-custo-anuncios.mdx
-│     ├─ desenvolvimento-de-sistemas-e-sites-em-teresina-piaui.mdx
-│     ├─ planejamento-digital-2027-5-passos-para-preparar-sua-empresa-em-teresina-para-vender-mais-logo-em-janeiro.mdx
-│     ├─ por-que-sua-empresa-precisa-de-um-sistema-sob-medida.mdx
-│     ├─ seguranca-de-dados-e-lgpd-no-desenvolvimento-de-sistemas-web.mdx
-│     └─ sistema-sob-medida-ou-software-pronto-qual-escolher.mdx
-├─ eslint.config.mjs
-├─ jsconfig.json
-├─ next.config.mjs
-├─ package-lock.json
-├─ package.json
-├─ public
-│  ├─ file.svg
-│  ├─ globe.svg
-│  ├─ img
-│  │  ├─ Logo Tecnológico Primeira Classe.png
-│  │  ├─ Logotipo tecnológico de crescimento azul e teal.png
-│  │  ├─ banner
-│  │  │  ├─ banner2x1.webp
-│  │  │  ├─ banner3x1.webp
-│  │  │  └─ banner4x5.webp
-│  │  ├─ banner_primeira_classe.jpg
-│  │  ├─ blog
-│  │  │  ├─ anuncios-instagram-sem-landing-page.webp
-│  │  │  ├─ como-aparecer-no-google-teresina.webp
-│  │  │  ├─ desenvolvimento-sistemas-teresina.png
-│  │  │  ├─ desenvolvimento-sistemas-teresina.webp
-│  │  │  ├─ ia-automacao-processos-empresas.webp
-│  │  │  ├─ planejamento-digital-2027-teresina.webp
-│  │  │  ├─ seguranca-dados-lgpd-sistemas.webp
-│  │  │  ├─ sistema-sob-medida-vs-saas.webp
-│  │  │  ├─ sistemas-sob-medida.webp
-│  │  │  └─ velocidade-site-conversao.webp
-│  │  ├─ cardapio_ifpi.jpg
-│  │  ├─ favicon
-│  │  │  ├─ primeira_classe16x16.png
-│  │  │  ├─ primeira_classe180x180.png
-│  │  │  ├─ primeira_classe192x192.png
-│  │  │  ├─ primeira_classe1x1.png
-│  │  │  ├─ primeira_classe32x32.png
-│  │  │  ├─ primeira_classe48x48.png
-│  │  │  └─ primeira_classe512x512.png
-│  │  ├─ findlog-logo-laranja.png
-│  │  ├─ logo-icone.png
-│  │  ├─ logo_dois_primeira_classe.jpg
-│  │  └─ time
-│  │     ├─ foto-kaleo.jpeg
-│  │     ├─ foto-sara.jpg
-│  │     ├─ foto_kaleo_abreu.webp
-│  │     ├─ foto_roberto_carlos.webp
-│  │     ├─ foto_sara_juliana.webp
-│  │     └─ foto_william_sousa.webp
-│  ├─ next.svg
-│  ├─ vercel.svg
-│  └─ window.svg
-└─ src
-   ├─ app
-   │  ├─ apple-icon.png
-   │  ├─ blog
-   │  │  ├─ [slug]
-   │  │  │  └─ page.js
-   │  │  └─ page.js
-   │  ├─ criacao-landing-page-teresina
-   │  │  ├─ LandingPageTeresina.jsx
-   │  │  ├─ LandingPageTeresinaClient.jsx
-   │  │  ├─ LpIcon.jsx
-   │  │  ├─ landing-teresina.css
-   │  │  ├─ lp-data.js
-   │  │  └─ page.js
-   │  ├─ equipe
-   │  │  └─ [slug]
-   │  │     └─ page.js
-   │  ├─ favicon.ico
-   │  ├─ globals.css
-   │  ├─ icon.png
-   │  ├─ layout.js
-   │  ├─ links
-   │  │  ├─ LinksClient.jsx
-   │  │  ├─ links.css
-   │  │  └─ page.js
-   │  ├─ page.js
-   │  ├─ page.module.css
-   │  ├─ politica-de-privacidade
-   │  │  └─ page.js
-   │  ├─ robots.js
-   │  └─ sitemap.js
-   ├─ components
-   │  ├─ ContactForm.jsx
-   │  ├─ Footer.jsx
-   │  ├─ Hero.jsx
-   │  ├─ Navbar.jsx
-   │  ├─ Reveal.jsx
-   │  ├─ SiteChrome.jsx
-   │  └─ SolutionsBanner.jsx
-   ├─ data
-   │  └─ team.js
-   └─ lib
-      ├─ blogService.js
-      ├─ supabase.js
-      └─ teamService.js
+Landing-Page---Primeira-Classe/
+├── .gitignore
+├── .politica_de_privacidade.txt
+├── AGENTS.md
+├── content/
+│   └── blog/
+│       ├── anuncios-no-instagram-sem-landing-page-por-que-voce-esta-jogando-dinheiro-fora-no-trafego-pago.mdx
+│       ├── como-aparecer-no-google-quando-buscarem-pelo-seu-servico-em-teresina.mdx
+│       ├── como-aplicar-inteligencia-artificial-e-automacao-nos-processos-da-empresa.mdx
+│       ├── como-uma-landing-page-rapida-aumenta-vendas-e-reduz-custo-anuncios.mdx
+│       ├── desenvolvimento-de-sistemas-e-sites-em-teresina-piaui.mdx
+│       ├── planejamento-digital-2027-5-passos-para-preparar-sua-empresa-em-teresina-para-vender-mais-logo-em-janeiro.mdx
+│       ├── por-que-sua-empresa-precisa-de-um-sistema-sob-medida.mdx
+│       ├── seguranca-de-dados-e-lgpd-no-desenvolvimento-de-sistemas-web.mdx
+│       └── sistema-sob-medida-ou-software-pronto-qual-escolher.mdx
+├── eslint.config.mjs
+├── jsconfig.json
+├── LICENSE
+├── next.config.mjs
+├── package-lock.json
+├── package.json
+├── public/
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── img/
+│   │   ├── banner/
+│   │   │   ├── banner2x1.webp
+│   │   │   ├── banner3x1.webp
+│   │   │   └── banner4x5.webp
+│   │   ├── banner_primeira_classe.jpg
+│   │   ├── blog/
+│   │   │   ├── anuncios-instagram-sem-landing-page.webp
+│   │   │   ├── como-aparecer-no-google-teresina.webp
+│   │   │   ├── desenvolvimento-sistemas-teresina.png
+│   │   │   ├── desenvolvimento-sistemas-teresina.webp
+│   │   │   ├── ia-automacao-processos-empresas.webp
+│   │   │   ├── planejamento-digital-2027-teresina.webp
+│   │   │   ├── seguranca-dados-lgpd-sistemas.webp
+│   │   │   ├── sistema-sob-medida-vs-saas.webp
+│   │   │   ├── sistemas-sob-medida.webp
+│   │   │   └── velocidade-site-conversao.webp
+│   │   ├── cardapio_ifpi.jpg
+│   │   ├── favicon/
+│   │   │   ├── primeira_classe16x16.png
+│   │   │   ├── primeira_classe180x180.png
+│   │   │   ├── primeira_classe192x192.png
+│   │   │   ├── primeira_classe1x1.png
+│   │   │   ├── primeira_classe32x32.png
+│   │   │   ├── primeira_classe48x48.png
+│   │   │   └── primeira_classe512x512.png
+│   │   ├── findlog-logo-laranja.png
+│   │   ├── Logo Tecnológico Primeira Classe.png
+│   │   ├── logo_dois_primeira_classe.jpg
+│   │   ├── logo-icone.png
+│   │   ├── Logotipo tecnológico de crescimento azul e teal.png
+│   │   └── time/
+│   │       ├── foto_kaleo_abreu.webp
+│   │       ├── foto_roberto_carlos.webp
+│   │       ├── foto_sara_juliana.webp
+│   │       ├── foto_william_sousa.webp
+│   │       ├── foto-kaleo.jpeg
+│   │       └── foto-sara.jpg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+├── README.md
+└── src/
+    ├── app/
+    │   ├── apple-icon.png
+    │   ├── blog/
+    │   │   ├── [slug]/
+    │   │   │   └── page.js
+    │   │   └── page.js
+    │   ├── criacao-landing-page-teresina/
+    │   │   ├── landing-teresina.css
+    │   │   ├── LandingPageTeresina.jsx
+    │   │   ├── LandingPageTeresinaClient.jsx
+    │   │   ├── lp-data.js
+    │   │   ├── LpIcon.jsx
+    │   │   └── page.js
+    │   ├── equipe/
+    │   │   └── [slug]/
+    │   │       └── page.js
+    │   ├── favicon.ico
+    │   ├── globals.css
+    │   ├── icon.png
+    │   ├── layout.js
+    │   ├── links/
+    │   │   ├── links.css
+    │   │   ├── LinksClient.jsx
+    │   │   └── page.js
+    │   ├── page.js
+    │   ├── page.module.css
+    │   ├── politica-de-privacidade/
+    │   │   └── page.js
+    │   ├── robots.js
+    │   └── sitemap.js
+    ├── components/
+    │   ├── ContactForm.jsx
+    │   ├── Footer.jsx
+    │   ├── Hero.jsx
+    │   ├── Navbar.jsx
+    │   ├── Reveal.jsx
+    │   ├── SiteChrome.jsx
+    │   └── SolutionsBanner.jsx
+    ├── data/
+    │   └── team.js
+    └── lib/
+        ├── blogService.js
+        ├── supabase.js
+        └── teamService.js
 ```
 ©generated by [Project Tree Generator](https://woochanleee.github.io/project-tree-generator)```
 
