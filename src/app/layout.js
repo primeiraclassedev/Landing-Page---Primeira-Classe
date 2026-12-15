@@ -182,7 +182,8 @@ export default function RootLayout({ children }) {
         "@type": "WebSite",
         "@id": "https://primeiraclasse.dev.br/#website",
         url: "https://primeiraclasse.dev.br",
-        name: "Primeira Classe | Sistemas Online de Alta Performance",
+        name: "Primeira Classe",
+        alternateName: "Primeira Classe Desenvolvimento de Sistemas",
         description:
           "Desenvolvimento de sistemas online, plataformas corporativas e soluções digitais sob medida.",
         publisher: { "@id": "https://primeiraclasse.dev.br/#organization" },

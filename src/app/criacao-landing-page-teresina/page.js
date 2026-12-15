@@ -32,7 +32,7 @@ export const metadata = {
     description:
       "Páginas rápidas, modernas e focadas em conversão no WhatsApp para empresas e profissionais liberais de Teresina e do Piauí.",
     url: PAGE_URL,
-    siteName: "Primeira Classe — Desenvolvimento de Sistemas",
+    siteName: "Primeira Classe",
     locale: "pt_BR",
     type: "website",
     images: [
