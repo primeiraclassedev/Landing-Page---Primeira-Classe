@@ -50,7 +50,7 @@ export default async function HomePage() {
                       Criamos sistemas web personalizados, SaaS, CRMs, ERPs e painéis
                       administrativos para automatizar processos e melhorar a gestão.
                     </p>
-                    <a href="#contato" className="service-link">
+                    <a href="/desenvolvimento-de-sistemas-teresina" className="service-link">
                       Quero desenvolver
                       <i className="bi bi-arrow-up-right"></i>
                     </a>
