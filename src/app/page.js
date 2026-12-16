@@ -90,7 +90,7 @@ export default async function HomePage() {
                       Soluções mobile-first e aplicativos que conectam sua empresa aos clientes com
                       praticidade, mobilidade e excelente experiência.
                     </p>
-                    <a href="#contato" className="service-link">
+                    <a href="/aplicativos-mobile-pwa-teresina" className="service-link">
                       Quero um aplicativo
                       <i className="bi bi-arrow-up-right"></i>
                     </a>
@@ -110,7 +110,7 @@ export default async function HomePage() {
                       Integramos plataformas, conectamos sistemas e otimizamos aplicações para
                       oferecer velocidade, estabilidade e eficiência.
                     </p>
-                    <a href="#contato" className="service-link">
+                    <a href="/apis-e-performance-teresina" className="service-link">
                       Quero integrar
                       <i className="bi bi-arrow-up-right"></i>
                     </a>

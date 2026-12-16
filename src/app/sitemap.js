@@ -91,6 +91,24 @@ export default async function sitemap() {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+      {
+      url: `${BASE_URL}/desenvolvimento-de-sistemas-teresina`,
+      lastModified: latestUpdate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+      {
+      url: `${BASE_URL}/aplicativos-mobile-pwa-teresina`,
+      lastModified: latestUpdate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/apis-e-performance-teresina`,
+      lastModified: latestUpdate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
     ...postUrls,
     ...memberUrls,
   ];
