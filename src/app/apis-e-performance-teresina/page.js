@@ -1,10 +1,14 @@
-import ApisPerformanceClient from "./ApisPerformanceClient";
-import "./apis-performance.css";
+import ServicePage from "../../components/ServicePage";
+import { SITE_URL, PAGE_URL, WHATSAPP_DISPLAY, serviceData } from "./service-data";
+import "../criacao-landing-page-teresina/landing-teresina.css";
+
+const TITLE = "APIs, Integrações e Performance Web em Teresina | Primeira Classe";
+const DESCRIPTION = "Integramos plataformas, conectamos sistemas e otimizamos aplicações em Teresina para oferecer velocidade, estabilidade e eficiência operacional ao seu negócio.";
+const OG_IMAGE = `${SITE_URL}/img/banner_primeira_classe.jpg`;
 
 export const metadata = {
-  title: "APIs, Integrações e Performance Web em Teresina | Primeira Classe",
-  description:
-    "Integramos plataformas, conectamos sistemas e otimizamos aplicações em Teresina para oferecer velocidade, estabilidade e eficiência operacional ao seu negócio.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "integração de sistemas e APIs em Teresina",
     "desenvolvimento de API REST",
@@ -12,114 +16,94 @@ export const metadata = {
     "conectar sistemas empresariais Piauí",
     "melhorar velocidade de site e sistema",
     "automação com webhooks e APIs",
-    "Primeira Classe Desenvolvimento de Sistemas",
-  ],
-  alternates: {
-    canonical: "https://primeiraclasse.dev.br/apis-e-performance-teresina",
-  },
+    "Primeira Classe Desenvolvimento de Sistemas"
+],
+  alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "APIs, Integrações e Performance Web em Teresina | Primeira Classe",
-    description:
-      "Integramos plataformas, conectamos sistemas e otimizamos aplicações para oferecer velocidade, estabilidade e eficiência.",
-    url: "https://primeiraclasse.dev.br/apis-e-performance-teresina",
-    siteName: "Primeira Classe — Desenvolvimento de Sistemas",
+    title: TITLE,
+    description: "Integramos plataformas, conectamos sistemas e otimizamos aplicações para oferecer velocidade, estabilidade e eficiência.",
+    url: PAGE_URL,
+    siteName: "Primeira Classe",
     locale: "pt_BR",
     type: "website",
-    images: [
-      {
-        url: "https://primeiraclasse.dev.br/img/banner_primeira_classe.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Primeira Classe — Integração de APIs e Otimização de Performance em Teresina",
-      },
-    ],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Primeira Classe — Integração de APIs e Otimização de Performance em Teresina" }],
   },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
   robots: {
     index: true,
     follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  category: "technology",
+};
+
+export const viewport = { themeColor: "#0C2036" };
+
+const ORG_ID = `${SITE_URL}/#organization`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": ORG_ID,
+      name: "Primeira Classe — Desenvolvimento de Sistemas",
+      url: SITE_URL,
+      logo: `${SITE_URL}/img/logo-icone.png`,
+      image: OG_IMAGE,
+      telephone: WHATSAPP_DISPLAY,
+      description: "Desenvolvimento e integração de APIs, conexão entre plataformas empresariais e otimização de performance de sites, bancos de dados e aplicações web em Teresina, Piauí.",
+      address: { "@type": "PostalAddress", addressLocality: "Teresina", addressRegion: "PI", addressCountry: "BR" },
+      areaServed: { "@type": "City", name: "Teresina", containedInPlace: { "@type": "State", name: "Piauí" } },
+      knowsAbout: ["Desenvolvimento de APIs REST", "Integração de Sistemas", "Otimização de Performance Web", "Core Web Vitals", "Banco de Dados e Cache"],
+    },
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "APIs, Integrações e Performance Web em Teresina",
+      serviceType: "Integração de APIs e otimização de performance",
+      url: PAGE_URL,
+      provider: { "@id": ORG_ID },
+      areaServed: { "@type": "City", name: "Teresina" },
+      description: DESCRIPTION,
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "pt-BR",
+      about: { "@id": `${PAGE_URL}#service` },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "APIs e Performance em Teresina", item: PAGE_URL },
+        ],
+      },
+    },
+    {
+      // Mesmo array exibido na página: FAQ estruturado = FAQ visível.
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: serviceData.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
 };
 
 export default function ApisEPerformanceTeresina() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ProfessionalService",
-        name: "Primeira Classe — Desenvolvimento de Sistemas",
-        url: "https://primeiraclasse.dev.br/apis-e-performance-teresina",
-        image: "https://primeiraclasse.dev.br/img/logo-icone.png",
-        description:
-          "Desenvolvimento e integração de APIs, conexão entre plataformas empresariais e otimização de performance de sites, bancos de dados e aplicações web em Teresina, Piauí.",
-        areaServed: {
-          "@type": "City",
-          name: "Teresina",
-          containedInPlace: {
-            "@type": "State",
-            name: "Piauí",
-          },
-        },
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Teresina",
-          addressRegion: "PI",
-          addressCountry: "BR",
-        },
-        knowsAbout: [
-          "Desenvolvimento de APIs REST",
-          "Integração de Sistemas e Webhooks",
-          "Otimização de Performance Web e Core Web Vitals",
-          "Otimização de Consultas SQL e PostgreSQL",
-          "Arquitetura Backend Escalável",
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "O que é integração via API e como ela reduz custos operacionais?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Uma API (Interface de Programação de Aplicações) funciona como uma ponte segura que permite que diferentes sistemas troquem dados automaticamente em tempo real. Isso elimina a necessidade de exportar planilhas ou redigitar informações manualmente entre ferramentas de vendas, financeiro, estoque e atendimento.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Quais plataformas e ferramentas podem ser integradas?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Integramos sistemas internos com gateways de pagamento (Pix, cartão, boleto), APIs do WhatsApp, ERPs, CRMs, plataformas de e-commerce, emissão de notas fiscais e bancos de dados legados.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Como a otimização de performance melhora os resultados de um site ou sistema?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "A otimização reduz o tempo de resposta do servidor, acelera consultas ao banco de dados e melhora os indicadores de Core Web Vitals. Na prática, sites rápidos diminuem a taxa de abandono de visitantes no celular, melhoram o ranqueamento no Google e aumentam a produtividade da equipe interna.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Vocês otimizam sistemas e sites que já foram desenvolvidos por outra equipe?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Sim. Realizamos uma auditoria técnica de gargalos (código, requisições, cache, banco de dados e hospedagem) para diagnosticar o que está causando lentidão ou instabilidade e aplicar correções estruturadas sem interromper sua operação.",
-            },
-          },
-        ],
-      },
-    ],
-  };
-
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <ApisPerformanceClient />
+      <ServicePage data={serviceData} />
     </>
   );
 }
